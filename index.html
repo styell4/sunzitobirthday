@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ocean Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+
+<style>
+@font-face{
+
+    font-family:Scaver;
+
+    src:url("Scaver.ttf");
+
+}
+.historia{
+
+    width:100vw;
+
+    min-height:100vh;
+
+    background:linear-gradient(
+        to bottom,
+        #176bc1,
+        #24124f
+    );
+
+    display:flex !important;
+
+    justify-content:flex-start !important;
+
+    align-items:center;
+
+    padding-left:80px !important;
+
+}
+
+
+.carta{
+
+    margin:0 !important;
+
+}
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+
+
+html, body{
+
+    width:100%;
+
+    min-height:100%;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+}
+
+
+
+/* Fundo do oceano */
+
+.ocean{
+
+    width:100vw;
+
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+
+    background:linear-gradient(
+
+        to bottom,
+
+        #8ee8ff,
+
+        #45b9ff,
+
+        #176bc1,
+
+        #123b91,
+
+        #4a237d
+
+    );
+
+}
+
+
+
+/* Movimento da água */
+
+.water{
+
+    position:absolute;
+
+    width:200%;
+
+    height:200%;
+
+    left:-50%;
+
+    top:-50%;
+
+
+    opacity:0.25;
+
+
+    background:
+
+
+    radial-gradient(
+
+        circle at 20% 30%,
+
+        rgba(255,255,255,0.5),
+
+        transparent 25%
+
+    ),
+
+
+    radial-gradient(
+
+        circle at 70% 40%,
+
+        rgba(255,255,255,0.3),
+
+        transparent 30%
+
+    ),
+
+
+    radial-gradient(
+
+        circle at 40% 80%,
+
+        rgba(255,255,255,0.25),
+
+        transparent 35%
+
+    );
+
+
+    animation:
+
+    movimentoAgua 15s infinite alternate ease-in-out;
+
+}
+
+
+
+@keyframes movimentoAgua{
+
+    from{
+
+        transform:
+
+        translate(0,0)
+
+        rotate(0deg)
+
+        scale(1);
+
+    }
+
+
+    to{
+
+        transform:
+
+        translate(-5%,3%)
+
+        rotate(3deg)
+
+        scale(1.1);
+
+    }
+
+}
+
+
+
+/* Luz da água */
+
+.light{
+
+    position:absolute;
+
+    inset:0;
+
+
+    background:
+
+
+    radial-gradient(
+
+        circle at top,
+
+        rgba(255,255,255,0.5),
+
+        transparent 55%
+
+    );
+
+
+    animation:luz 8s infinite ease-in-out;
+
+}
+
+
+
+@keyframes luz{
+
+    0%{
+
+        opacity:0.4;
+
+    }
+
+
+    50%{
+
+        opacity:0.8;
+
+    }
+
+
+    100%{
+
+        opacity:0.4;
+
+    }
+
+}
+
+
+
+/* Reflexos debaixo da água */
+
+.caustics{
+
+    position:absolute;
+
+    inset:0;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+
+        120deg,
+
+        transparent 0px,
+
+        rgba(255,255,255,0.12) 15px,
+
+        transparent 35px
+
+    );
+
+
+    mix-blend-mode:screen;
+
+    opacity:0.35;
+
+    filter:blur(8px);
+
+
+    animation:
+
+    aguaLuz 8s ease-in-out infinite alternate;
+
+}
+
+
+
+@keyframes aguaLuz{
+
+
+    0%{
+
+        transform:
+
+        translateX(-30px)
+
+        translateY(-20px);
+
+    }
+
+
+    100%{
+
+        transform:
+
+        translateX(30px)
+
+        translateY(20px)
+
+        scale(1.15);
+
+    }
+
+}
+
+
+
+/* Bolhas */
+
+.bubbles{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+
+
+.bubble{
+
+    position:absolute;
+
+    bottom:-50px;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    radial-gradient(
+
+        circle at 30% 25%,
+
+        rgba(255,255,255,0.9),
+
+        rgba(255,180,220,0.45),
+
+        rgba(160,220,255,0.25),
+
+        transparent 70%
+
+    );
+
+
+    border:1px solid rgba(255,210,240,0.8);
+
+
+    box-shadow:
+
+    0 0 10px rgba(255,180,220,0.7),
+
+    inset 0 0 15px rgba(255,255,255,0.6);
+
+}
+
+
+
+@keyframes subir{
+
+
+    0%{
+
+        transform:translateY(0) scale(1);
+
+        opacity:0;
+
+    }
+
+
+    10%{
+
+        opacity:1;
+
+    }
+
+
+    90%{
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:translateY(-120vh) scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+/* Conteúdo */
+
+.content{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+
+    transform:translate(-50%,-50%);
+
+
+    color:white;
+
+    text-align:center;
+
+
+    animation:
+
+    flutuar 5s ease-in-out infinite;
+
+}
+
+
+
+@keyframes flutuar{
+
+    0%{
+
+        transform:
+
+        translate(-50%,-50%)
+
+        translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:
+
+        translate(-50%,-50%)
+
+        translateY(-12px);
+
+    }
+
+
+    100%{
+
+        transform:
+
+        translate(-50%,-50%)
+
+        translateY(0);
+
+    }
+
+}
+
+
+
+.content h1{
+
+    font-family:'Caveat', cursive;
+
+    font-size:95px;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+
+    text-shadow:
+
+    0 0 15px rgba(255,255,255,0.8);
+
+}
+
+
+
+.content p{
+
+    font-size:28px;
+
+}
+
+
+
+.content button{
+
+    margin-top:30px;
+
+
+    padding:15px 45px;
+
+
+    background:white;
+
+
+    color:#69cfff;
+
+
+    border:none;
+
+
+    border-radius:30px;
+
+
+    font-size:18px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,0.5);
+
+
+    animation:
+
+    botaoAgua 4s ease-in-out infinite;
+
+}
+
+
+
+.content button:hover{
+
+    transform:scale(1.08);
+
+
+    box-shadow:
+
+    0 0 35px rgba(255,180,220,0.8);
+
+}
+
+
+
+@keyframes botaoAgua{
+
+    0%,100%{
+
+        translate:0 0;
+
+    }
+
+
+    50%{
+
+        translate:0 8px;
+
+    }
+
+}
+
+
+
+/* Segunda tela */
+
+.historia{
+
+    width:100vw;
+
+    min-height:100vh;
+
+    background:
+
+    linear-gradient(
+
+    to bottom,
+
+    #176bc1,
+
+    #24124f
+
+    );
+
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    padding-left:80px;
+
+    color:white;
+
+}
+
+
+.historia h2{
+
+    font-size:60px;
+
+    font-family:'Caveat',cursive;
+
+}
+
+.historia{
+
+    width:100vw;
+
+    min-height:100vh;
+
+    background:
+
+    linear-gradient(
+
+    to bottom,
+
+    #176bc1,
+
+    #24124f
+
+    );
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    color:white;
+
+}
+
+
+
+.carta{
+
+    max-width:650px;
+
+    padding:40px;
+
+    text-align:left;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+
+    0 0 40px rgba(255,180,220,0.3);
+
+}
+
+
+.carta h2{
+
+    font-family:Scaver, cursive;
+
+    font-size:45px;
+
+    margin-bottom:25px;
+
+    text-align:left;
+
+}
+
+
+.carta p{
+
+    font-family:Scaver, cursive;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+    text-align:left;
+
+}
+.foto img{
+
+    width:700px;
+
+    border-radius:20px;
+
+    border:4px solid rgba(255,255,255,0.35);
+
+    box-shadow:
+        0 0 30px rgba(255,180,220,0.5);
+
+    animation:flutuarImagem 6s ease-in-out infinite;
+
+}
+
+@keyframes flutuarImagem{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="ocean">
+
+
+    <div class="water"></div>
+
+    <div class="caustics"></div>
+
+    <div class="light"></div>
+
+    <div class="bubbles"></div>
+
+
+
+    <div class="content">
+
+
+        <h1>Para o Sunzito</h1>
+
+
+        <p>Meu oceano &lt;3</p>
+
+
+        <button onclick="abrirHistoria()">
+
+            Continuar
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<section class="historia">
+
+    <div class="carta">
+
+        <h2>Para minha gatinha 💗</h2>
+
+        <p>
+        Hoje é o dia da minha gatinha! Meu garoto favorito de todos os tempos &lt;3
+
+        <br><br>
+
+        Estamos celebrando mais um aniversário juntos, e eu desejo de todo o coração que este não seja o último.
+
+        Você é a pessoa mais preciosa da minha vida e a maior razão pela qual eu acordo todos os dias disposto a trabalhar duro e dar o meu melhor.
+
+        <br><br>
+
+        Espero que este dia seja absolutamente incrível, porque você — alguém tão adorável, sensível, inteligente e talentoso — merece todo o amor e toda a felicidade do mundo.
+
+        <br><br>
+
+        Não sou muito bom com palavras, mas sei que nenhuma frase seria capaz de expressar tudo o que sinto por você.
+
+        <br><br>
+
+        Obrigado por estar ao meu lado.
+        Obrigado por ser você.
+
+        <br><br>
+
+        Feliz aniversário, meu amor! 💗
+
+        </p>
+
+    </div>
+
+<div class="foto">
+
+    <div class="foto">
+    <img src="imagens/Ps.sun.jpg" alt="desenho para meu amor">
+</div>
+</div>
+</section>
+
+
+<script>
+
+
+const bubbles = document.querySelector(".bubbles");
+
+
+
+function criarBolha(){
+
+
+    const bubble = document.createElement("div");
+
+
+    bubble.classList.add("bubble");
+
+
+
+    let tamanho = Math.random()*35+10;
+
+
+
+    bubble.style.width = tamanho+"px";
+
+    bubble.style.height = tamanho+"px";
+
+
+
+    bubble.style.left = Math.random()*100+"%";
+
+
+
+    bubble.style.animation =
+    `subir ${Math.random()*5+3}s linear`;
+
+
+
+    bubbles.appendChild(bubble);
+
+
+
+    setTimeout(()=>{
+
+        bubble.remove();
+
+    },8000);
+
+
+}
+
+
+
+setInterval(criarBolha,500);
+
+
+
+
+
+function abrirHistoria(){
+
+
+    document.querySelector(".historia")
+
+    .scrollIntoView({
+
+        behavior:"smooth"
+
+    });
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
